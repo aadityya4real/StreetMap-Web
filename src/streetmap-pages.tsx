@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CallToAction, ExtensionLink, Eyebrow, Photo, Reveal } from './streetmap-ui';
+import { CallToAction, ExtensionLink, Eyebrow, Photo, Reveal, ScrollLines, ScrollParagraph } from './streetmap-ui';
 
 const StreetMapDemo=React.lazy(()=>import('./streetmap-demo').then(module=>({default:module.StreetMapDemo})));
 const communityExamples = [
@@ -127,11 +127,11 @@ function CoastalHero() {
 export function ExplorePage() {
   return <>
     <CoastalHero />
-    <Reveal><section className="editorial-section wrap problem-section">
+    <section className="editorial-section wrap problem-section">
       <Eyebrow>The local knowledge gap</Eyebrow>
-      <div className="split-heading"><h2>A map shows you where. Local knowledge tells you more.</h2>
-      <p>A pin can tell you where a street begins. The details people share can help you understand what it’s like to explore it.</p></div>
-    </section></Reveal>
+      <div className="split-heading"><ScrollLines lines={['A map shows you where.','Local knowledge tells you more.']} />
+      <ScrollParagraph text="A pin can tell you where a street begins. The details people share can help you understand what it’s like to explore it." /></div>
+    </section>
   </>;
 }
 

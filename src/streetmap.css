@@ -173,6 +173,13 @@ figcaption{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-t
 .footer-bottom{border-top:1px solid #52554b;margin-top:50px;padding-top:18px;display:flex;justify-content:space-between;font:11px ui-monospace,Consolas,monospace;color:#bfc1b5}
 .reveal-ready{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
 .reveal-ready.revealed,.reveal-ready:focus-within{opacity:1;transform:none}
+.scroll-line{display:block}
+.lines-ready .scroll-line{opacity:var(--line-progress,0);transform:translateY(calc((1 - var(--line-progress,0)) * .65em))}
+.scroll-paragraph{position:relative}
+.scroll-paragraph-word{display:inline-block}
+.scroll-paragraph.lines-ready .scroll-paragraph-word{opacity:0;transform:translateY(.65em)}
+.scroll-paragraph.lines-playing .scroll-paragraph-word{animation:paragraph-rise .95s cubic-bezier(.22,1,.36,1) var(--line-delay,200ms) both}
+@keyframes paragraph-rise{from{opacity:0;transform:translateY(.65em)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:900px){
  .navigation{gap:18px}.split-heading{gap:5%}
  .feature-story,.feature-story.reverse,.place-story,.place-story.reverse{grid-template-columns:1fr 1fr;gap:24px}
@@ -210,6 +217,8 @@ figcaption{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-t
 }
 @media(prefers-reduced-motion:reduce){
  .reveal-ready{opacity:1;transform:none;transition:none}
+ .lines-ready .scroll-line{opacity:1;transform:none}
+ .scroll-paragraph.lines-ready .scroll-paragraph-word{opacity:1;transform:none;animation:none}
  .editorial-photo img,.pill,.header-action{transition:none}
 }
 

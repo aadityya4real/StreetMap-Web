@@ -36,6 +36,73 @@ export function Reveal({children}: {children: React.ReactNode}) {
   return <div ref={ref} className="reveal">{children}</div>;
 }
 
+export function ScrollLines({lines}: {lines: string[]}) {
+  const ref=React.useRef<HTMLHeadingElement>(null);
+  React.useEffect(() => {
+    const node=ref.current;
+    if(!node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const rows=Array.from(node.querySelectorAll<HTMLElement>('.scroll-line'));
+    let frame=0;
+    const update=() => {
+      frame=0;
+      const height=window.innerHeight;
+      const top=node.getBoundingClientRect().top;
+      const progress=Math.max(0,Math.min(1,(height*.90-top)/(height*.42)));
+      rows.forEach((row,index) => {
+        const part=Math.max(0,Math.min(1,progress*rows.length-index));
+        const eased=part*part*(3-2*part);
+        row.style.setProperty('--line-progress',String(eased));
+      });
+    };
+    const schedule=() => {if(!frame) frame=requestAnimationFrame(update);};
+    node.classList.add('lines-ready');
+    update();
+    window.addEventListener('scroll',schedule,{passive:true});
+    window.addEventListener('resize',schedule);
+    return () => {
+      window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);
+      if(frame)cancelAnimationFrame(frame);
+      node.classList.remove('lines-ready');
+      rows.forEach(row=>row.style.removeProperty('--line-progress'));
+    };
+  }, []);
+  return <h2 ref={ref} className="scroll-lines" aria-label={lines.join(' ')}>
+    {lines.map((line,index) => <span className="scroll-line" aria-hidden="true" key={index}>{line}</span>)}
+  </h2>;
+}
+
+export function ScrollParagraph({text}: {text: string}) {
+  const ref=React.useRef<HTMLParagraphElement>(null);
+  React.useEffect(() => {
+    const node=ref.current;
+    if(!node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const words=Array.from(node.querySelectorAll<HTMLElement>('.scroll-paragraph-word'));
+    if(!('IntersectionObserver' in window)) return;
+    const measure=()=>{
+      const tops=Array.from(new Set(words.map(word=>word.offsetTop))).sort((a,b)=>a-b);
+      words.forEach(word=>{
+        word.style.setProperty('--line-delay',`${200+tops.indexOf(word.offsetTop)*180}ms`);
+      });
+    };
+    node.classList.add('lines-ready');measure();
+    const observer=new IntersectionObserver(([entry])=>{
+      if(entry.isIntersecting && entry.intersectionRatio>=.65) node.classList.add('lines-playing');
+      else if(!entry.isIntersecting) node.classList.remove('lines-playing');
+    },{threshold:[0,.65],rootMargin:'0px 0px -15% 0px'});
+    observer.observe(node);
+    const resize=new ResizeObserver(measure);resize.observe(node);
+    return ()=>{
+      observer.disconnect();resize.disconnect();
+      node.classList.remove('lines-ready','lines-playing');words.forEach(word=>word.style.removeProperty('--line-delay'));
+    };
+  },[text]);
+  return <p ref={ref} className="scroll-paragraph"><span className="sr-only">{text}</span>
+    <span aria-hidden="true">{text.split(/\s+/).map((word,index)=><React.Fragment key={index}>
+      {index>0?' ':null}<span className="scroll-paragraph-word">{word}</span>
+    </React.Fragment>)}</span>
+  </p>;
+}
+
 export function Eyebrow({children}: {children: React.ReactNode}) {
   return <div className="editorial-kicker"><i aria-hidden="true"/>{children}</div>;
 }

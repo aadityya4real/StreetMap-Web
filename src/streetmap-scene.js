@@ -33,6 +33,74 @@ function createStreetmapScene() {
   sun.shadow.bias=-.0002;
   sun.shadow.normalBias=.65;
   scene.add(sun);
+  // World-space sunlight stays attached to the landscape when the camera orbits.
+  const sunPosition=world(-230,10,135);
+  sun.position.copy(sunPosition).normalize().multiplyScalar(1000);
+  const sunAtmosphere=new THREE.Group();
+  const sunOrb=new THREE.Mesh(new THREE.SphereGeometry(13,32,20),
+    new THREE.MeshBasicMaterial({color:0xffe7a2,toneMapped:false}));
+  sunOrb.position.copy(sunPosition);sunAtmosphere.add(sunOrb);
+  const haloMaterial=new THREE.ShaderMaterial({
+    vertexShader:`
+      varying vec3 n;
+      void main(){
+        n=normalize(normalMatrix*normal);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+      }`,
+    fragmentShader:`
+      varying vec3 n;
+      void main(){
+        float glow=pow(max(normalize(n).z,0.0),3.0);
+        gl_FragColor=vec4(1.0,0.76,0.32,glow*0.42);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending
+  });
+  const halo=new THREE.Mesh(new THREE.SphereGeometry(30,40,24),haloMaterial);
+  halo.position.copy(sunPosition);sunAtmosphere.add(halo);
+  // The cones fade at their edges and at ground level to suggest light in air.
+  const beamMaterial=new THREE.ShaderMaterial({
+    uniforms:{beamColor:{value:new THREE.Color(0xffdf91)}},
+    vertexShader:`
+      varying vec3 viewNormal;
+      varying float along;
+      void main(){
+        vec4 p=modelViewMatrix*vec4(position,1.0);
+        viewNormal=normalize(normalMatrix*normal);
+        along=uv.y;
+        gl_Position=projectionMatrix*p;
+      }`,
+    fragmentShader:`
+      uniform vec3 beamColor;
+      varying vec3 viewNormal;
+      varying float along;
+      void main(){
+        float facing=abs(normalize(viewNormal).z);
+        float edge=smoothstep(0.0,0.95,facing);
+        float fade=smoothstep(0.0,0.32,along)*(0.45+0.55*along);
+        gl_FragColor=vec4(beamColor,0.025*edge*fade);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`,
+    transparent:true,depthWrite:false,side:THREE.DoubleSide,blending:THREE.AdditiveBlending
+  });
+  const beamGeometry=new THREE.ConeGeometry(1,1,24,12,true);
+  const up=new THREE.Vector3(0,1,0);
+  // Sample the whole sphere evenly so the rays radiate in every direction.
+  const rayCount=48,rayLength=95,goldenAngle=Math.PI*(3-Math.sqrt(5));
+  for(let i=0;i<rayCount;i++){
+    const y=1-2*(i+.5)/rayCount;
+    const radius=Math.sqrt(1-y*y),a=i*goldenAngle;
+    const outward=new THREE.Vector3(Math.cos(a)*radius,y,Math.sin(a)*radius);
+    const direction=outward.clone().negate();
+    const beam=new THREE.Mesh(beamGeometry,beamMaterial);
+    beam.position.copy(sunPosition).addScaledVector(outward,rayLength*.5);
+    beam.quaternion.setFromUnitVectors(up,direction);
+    beam.scale.set(4.5,rayLength,4.5);
+    sunAtmosphere.add(beam);
+  }
+  scene.add(sunAtmosphere);
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(6000,6000),
     new THREE.MeshLambertMaterial({color:0x84a7ae}));
   sea.rotation.x=-Math.PI/2;
