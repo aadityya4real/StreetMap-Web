@@ -22,6 +22,12 @@ function RouteScroll() {
     }
     const target = hash ? document.getElementById(hash === '#places' ? 'try-me' : hash.slice(1)) : null;
     if (target) {
+      if (hash === '#about') {
+        const frame = requestAnimationFrame(() => target.scrollIntoView({
+          behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+        }));
+        return () => cancelAnimationFrame(frame);
+      }
       target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
