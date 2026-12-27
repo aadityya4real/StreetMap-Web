@@ -164,8 +164,12 @@ export function FeaturesPage() {
       </div>
     </section></Reveal>
     <Reveal><section className="editorial-section wrap highlight-row">
-      <Photo name="street" alt="A city street framed by buildings" />
-      <div><Eyebrow>Discover more</Eyebrow><h2>See the details behind a place.</h2><p>Explore the kinds of local context StreetMap is designed to bring to Google Maps.</p><Link className="pill light" to="/#try-me">Try the map →</Link></div>
+      <div className="editorial-photo extension-screenshot">
+        <a href="/streetmap-assets/streetmap-extension-delhi.png" target="_blank" rel="noreferrer" aria-label="View the StreetMap screenshot at full size (opens in a new tab)">
+          <img src="/streetmap-assets/streetmap-extension-delhi.png" alt="StreetMap Community Notes open alongside Google Maps showing Delhi" loading="lazy" />
+        </a>
+      </div>
+      <div><Eyebrow>Discover more</Eyebrow><h2>See what the map doesn't tell you.</h2><p>Google Maps helps you find your destination. StreetMap adds the local knowledge that makes getting there better. Discover community-shared shortcuts, hidden places, road tips and useful insights right alongside your map.</p><Link className="pill light" to="/#try-me">See how it works →</Link></div>
     </section></Reveal>
     <CallToAction title="Every place has more to tell." text="Bring community knowledge into your everyday map experience." />
   </>;
@@ -176,6 +180,10 @@ export function AboutPage() {
     <h2>Built around a simple idea: local knowledge should be easier to find.</h2>
     <p>An independent project exploring how community knowledge can make maps more useful.</p>
   </section>;
+}
+
+export function OpenSourcePage() {
+  return <section className="page-intro wrap"><h2>Contribute to Open Source</h2></section>;
 }
 
 export function InformationPage() {

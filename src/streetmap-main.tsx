@@ -1,17 +1,19 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ExplorePage, TryMePage, FeaturesPage, AboutPage, InformationPage } from './streetmap-pages';
+import { ExplorePage, TryMePage, FeaturesPage, OpenSourcePage, AboutPage, InformationPage } from './streetmap-pages';
 import { Brand, ExtensionLink, Reveal } from './streetmap-ui';
 import './streetmap.css';
 import './streetmap-brand.css';
 
 const navigation = [
-  ['Explore', 'explore'], ['Try me', 'try-me'], ['Features', 'features'], ['About', 'about']
+  ['Explore', 'explore'], ['Try me', 'try-me'], ['Features', 'features'], ['Open source', 'open-source'], ['About', 'about']
 ];
 
+const navigationPath = (id: string) => '/#' + id;
+
 function RouteScroll() {
-  const { pathname, hash } = useLocation();
+  const { pathname, hash, key } = useLocation();
   React.useEffect(() => {
     document.title = 'StreetMap';
     if (pathname !== '/') {
@@ -24,7 +26,7 @@ function RouteScroll() {
     } else {
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
   return null;
 }
 
@@ -65,7 +67,7 @@ function Header() {
   return <header className="streetmap-header">
     <Brand />
     <nav aria-label="Main navigation" className={open ? 'navigation open' : 'navigation'}>
-      {navigation.map(([label, id]) => <Link key={id} to={id === 'explore' ? '/#explore' : '/#' + id}
+      {navigation.map(([label, id]) => <Link key={id} to={navigationPath(id)}
         className={pathname === '/' && active === id ? 'active' : undefined}
         aria-current={pathname === '/' && active === id ? 'location' : undefined}
         onClick={() => {
@@ -86,6 +88,7 @@ function StreetMapHome() {
     <div id="explore"><ExplorePage /></div>
     <div id="try-me" className="home-content-section"><TryMePage /></div>
     <div id="features" className="home-content-section"><FeaturesPage /></div>
+    <div id="open-source" className="home-content-section"><OpenSourcePage /></div>
     <div id="about" className="home-content-section"><AboutPage /></div>
     <section id="get-extension" className="page-intro wrap information-page">
       <h2>Get the Extension</h2>
@@ -100,7 +103,7 @@ function Footer() {
   return <footer className="site-footer">
     <div className="footer-top">
       <div><Brand /><p>A community knowledge layer for Google Maps. Discover the local context behind a place.</p></div>
-      <div className="footer-links"><h3>Explore StreetMap</h3>{navigation.map(([label, id]) => <Link key={id} to={'/#' + id}>{label}</Link>)}</div>
+      <div className="footer-links"><h3>Explore StreetMap</h3>{navigation.map(([label, id]) => <Link key={id} to={navigationPath(id)}>{label}</Link>)}</div>
       <div className="footer-links"><h3>Project</h3><Link to="/privacy">Privacy Policy</Link><Link to="/contact">Contact</Link><Link to="/project">GitHub</Link><Link to="/install">Install extension</Link></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} StreetMap</span><span>Built for local knowledge.</span></div>
@@ -113,6 +116,7 @@ function App() {
       <Route path="/" element={<StreetMapHome />} />
       <Route path="/places" element={<Navigate to="/#try-me" replace />} />
       <Route path="/features" element={<Navigate to="/#features" replace />} />
+      <Route path="/open-source" element={<Navigate to="/#open-source" replace />} />
       <Route path="/about" element={<Navigate to="/#about" replace />} />
       <Route path="/install" element={<Navigate to="/#get-extension" replace />} />
       <Route path="/:information" element={<InformationPage />} />
