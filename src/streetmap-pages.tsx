@@ -137,13 +137,13 @@ export function ExplorePage() {
 
 export function TryMePage() {
   return <>
-    <Reveal><section className="editorial-section showcase-section">
-      <div className="wrap"><Eyebrow>Introducing StreetMap</Eyebrow><h2>Local context, right where you explore.</h2>
-      <p className="section-lead">StreetMap brings community knowledge alongside the map you already use.</p>
+    <section className="editorial-section showcase-section">
+      <div className="wrap"><Eyebrow>Introducing StreetMap</Eyebrow><ScrollParagraph as="h2" text="Local context, right where you explore." />
+      <ScrollParagraph className="section-lead" text="StreetMap brings community knowledge alongside the map you already use." />
       <React.Suspense fallback={<div className="demo-loading" role="status">Loading the StreetMap preview…</div>}>
         <StreetMapDemo />
       </React.Suspense></div>
-    </section></Reveal>
+    </section>
   </>;
 }
 

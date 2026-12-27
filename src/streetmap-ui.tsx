@@ -71,8 +71,8 @@ export function ScrollLines({lines}: {lines: string[]}) {
   </h2>;
 }
 
-export function ScrollParagraph({text}: {text: string}) {
-  const ref=React.useRef<HTMLParagraphElement>(null);
+export function ScrollParagraph({text,as:Tag='p',className=''}: {text: string; as?:'p'|'h2'; className?:string}) {
+  const ref=React.useRef<HTMLElement>(null);
   React.useEffect(() => {
     const node=ref.current;
     if(!node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -96,11 +96,11 @@ export function ScrollParagraph({text}: {text: string}) {
       node.classList.remove('lines-ready','lines-playing');words.forEach(word=>word.style.removeProperty('--line-delay'));
     };
   },[text]);
-  return <p ref={ref} className="scroll-paragraph"><span className="sr-only">{text}</span>
+  return <Tag ref={node=>{ref.current=node;}} className={`scroll-paragraph ${className}`}><span className="sr-only">{text}</span>
     <span aria-hidden="true">{text.split(/\s+/).map((word,index)=><React.Fragment key={index}>
       {index>0?' ':null}<span className="scroll-paragraph-word">{word}</span>
     </React.Fragment>)}</span>
-  </p>;
+  </Tag>;
 }
 
 export function Eyebrow({children}: {children: React.ReactNode}) {
