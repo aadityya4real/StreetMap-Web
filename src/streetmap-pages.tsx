@@ -176,14 +176,33 @@ export function FeaturesPage() {
 }
 
 export function AboutPage() {
-  return <section className="page-intro wrap"><Eyebrow>About StreetMap</Eyebrow>
-    <h2>Built around a simple idea: local knowledge should be easier to find.</h2>
-    <p>An independent project exploring how community knowledge can make maps more useful.</p>
+  return <section className="about-composition wrap">
+    <div className="about-introduction">
+      <Eyebrow>About StreetMap</Eyebrow>
+      <h2>Maps show you the way. People help you understand the place.</h2>
+      <p>StreetMap is an open-source project bringing community knowledge alongside the maps people already use.</p>
+      <img src="/streetmap-assets/streetmap-street.jpg" alt="People and traffic along a city street" />
+    </div>
+    <div className="about-panel">
+      <div>
+        <h3>Why StreetMap?</h3>
+        <p>A map can show you a road, but it might not tell you that there's a useful shortcut nearby, a hidden local spot, or something worth knowing before you arrive.</p>
+        <p>We started StreetMap with a simple thought: the people who know a place best should be able to share what they know with everyone else.</p>
+      </div>
+      <div>
+        <h3>Our vision</h3>
+        <p>Make local knowledge easier to discover, easier to share, and more useful for everyone.</p>
+      </div>
+      <div className="about-signoff">
+        <strong>Built in the open. Better together.</strong>
+        <span className="about-source-indicator"><i aria-hidden="true" />Open Source</span>
+      </div>
+    </div>
   </section>;
 }
 
 export function OpenSourcePage() {
-  const repository = 'https://github.com/aadityya4real/StreetMap-Web';
+  const repository = 'https://github.com/aadityya4real/StreetMap';
   const values = [
     ['Build transparently', 'Make our development process and decisions visible.'],
     ['Learn together', 'Give developers an opportunity to explore, experiment and improve the project.'],
@@ -199,7 +218,7 @@ export function OpenSourcePage() {
   ];
   return <section className="open-source-content">
     <div className="page-intro wrap">
-      <Eyebrow>Open source</Eyebrow><h2>Built in the open. Better together.</h2>
+      <Eyebrow>Open source</Eyebrow><h2>Built in the open. Better <span style={{whiteSpace: 'nowrap'}}>together.<img src="/streetmap-assets/github-open-source.png" alt="GitHub" style={{display: 'inline-block', width: '0.85em', height: '0.85em', verticalAlign: 'middle', marginLeft: '0.18em'}} /></span></h2>
       <p>StreetMap is an open-source project built around a simple idea: local knowledge should be shared, accessible, and useful to everyone.</p>
       <p>We're building a community-powered layer of information that brings useful local insights alongside the maps people already use. And we believe the best way to build something for the community is to build it with the community.</p>
       <a className="pill light" href={repository}>Explore the GitHub Repository →</a>
@@ -223,13 +242,6 @@ export function OpenSourcePage() {
       <p>Found something that could be better? Have an idea worth exploring?</p>
       <div className="open-source-actions"><a className="pill light" href={`${repository}/issues`}>View Issues on GitHub →</a><a className="pill light" href={repository}>Explore the Source Code →</a></div>
     </section>
-    <section className="final-cta"><div className="wrap">
-      <h3>Every contribution matters.</h3>
-      <p>StreetMap is a work in progress. We're learning, building, experimenting, and improving with every iteration.</p>
-      <p>You don't have to build something alone to make a difference.</p>
-      <p><strong>Let's make local knowledge more useful, together.</strong></p>
-      <a className="pill dark" href={repository}>Contribute on GitHub →</a>
-    </div></section>
   </section>;
 }
 

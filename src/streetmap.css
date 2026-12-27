@@ -257,3 +257,88 @@ figcaption{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-t
 @media (max-width: 540px) {
   .open-source-grid, .open-source-list li { grid-template-columns: 1fr; gap: 8px; }
 }
+
+.about-composition {
+  display: grid;
+  grid-template-columns: 1.08fr .92fr;
+  align-content: center;
+  align-items: stretch;
+  gap: clamp(24px, 4vw, 64px);
+  min-height: calc(100svh - 76px);
+  padding-block: clamp(24px, 4vh, 52px);
+}
+.about-introduction { display: flex; flex-direction: column; min-width: 0; }
+.about-introduction .editorial-kicker { margin-bottom: 16px; }
+.about-introduction h2 {
+  margin: 0;
+  font-size: clamp(38px, 4.2vw, 68px);
+  font-weight: 620;
+  line-height: .98;
+  letter-spacing: -.065em;
+}
+.about-introduction p {
+  margin: 16px 0 22px;
+  max-width: 580px;
+  color: var(--muted);
+  font-size: clamp(17px, 1.45vw, 22px);
+  line-height: 1.45;
+}
+.about-introduction img {
+  display: block;
+  width: 100%;
+  height: clamp(180px, 29vh, 330px);
+  margin-top: auto;
+  object-fit: cover;
+  object-position: center 65%;
+  border-radius: 18px;
+}
+.about-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(20px, 3vh, 36px);
+  padding: clamp(24px, 3.2vw, 52px);
+  border-radius: 22px;
+  background: var(--charcoal);
+  color: var(--paper);
+}
+.about-panel h3 {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font: 600 13px ui-monospace, Consolas, monospace;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.about-panel p {
+  margin: 0;
+  color: #e2dfd5;
+  font-size: clamp(16px, 1.25vw, 19px);
+  line-height: 1.45;
+}
+.about-panel p + p { margin-top: 12px; }
+.about-signoff {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff30;
+}
+.about-signoff strong { font-size: clamp(18px, 1.6vw, 25px); letter-spacing: -.04em; }
+.about-source-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 11px;
+  border: 1px solid #efc65870;
+  border-radius: 999px;
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 600;
+}
+.about-source-indicator i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); }
+@media (max-width: 800px) {
+  .about-composition { grid-template-columns: 1fr; min-height: 0; gap: 20px; padding-block: 32px; }
+  .about-introduction img { height: clamp(180px, 45vw, 300px); }
+  .about-panel { border-radius: 18px; }
+}
