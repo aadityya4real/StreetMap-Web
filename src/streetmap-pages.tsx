@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CallToAction, ExtensionLink, Eyebrow, Photo, ProductComposition, Reveal } from './streetmap-ui';
+import { CallToAction, ExtensionLink, Eyebrow, Photo, Reveal } from './streetmap-ui';
 
 const StreetMapDemo=React.lazy(()=>import('./streetmap-demo').then(module=>({default:module.StreetMapDemo})));
 const communityExamples = [
@@ -157,74 +157,25 @@ export function ExplorePage() {
   </>;
 }
 
-const placeStories = [
-  {name:'Streets and roads', image:'street', alt:'An urban street lined with buildings', text:'A familiar route can hold useful details about access, turns and the way through.', note:'A useful shortcut might connect two streets through a quieter side road.'},
-  {name:'Neighbourhoods', image:'neighbourhood', alt:'An expansive city neighbourhood', text:'Get a sense of an area through the knowledge of people who know it.', note:'A note could explain which part of an unfamiliar neighbourhood is easiest to explore on foot.'},
-  {name:'Landmarks', image:'landmark', alt:'A landmark in the city of Paris', text:'Look beyond a landmark’s pin to the surrounding streets and local context.', note:'A visitor might share which entrance is easiest to find.'},
-  {name:'Local destinations', image:'destination', alt:'An inviting local dining space', text:'Discover practical context around the places people visit every day.', note:'A local tip might point out the best time to find a quieter entrance.'},
-  {name:'Lesser-known places', image:'hidden', alt:'A city view beneath a twilight sky', text:'Notice the quieter corners that are easy to miss on a first visit.', note:'A note could describe a tucked-away public path worth exploring.'}
-];
-
 export function PlacesPage() {
-  return <>
-    <section className="page-intro wrap"><Eyebrow>Places</Eyebrow><h2>Every neighbourhood has its own story.</h2>
-      <p>Explore the places and everyday details that make local knowledge worth sharing.</p></section>
-    <div className="wrap place-stories">
-      {placeStories.map((story, i) => <Reveal key={story.name}><section className={`place-story ${i%2 ? 'reverse' : ''}`}>
-        <Photo name={story.image} alt={story.alt} />
-        <div className="story-copy"><Eyebrow>Place journal · 0{i+1}</Eyebrow><h2>{story.name}</h2><p>{story.text}</p>
-          <blockquote><small>Illustrative community note</small>“{story.note}”</blockquote>
-        </div>
-      </section></Reveal>)}
-    </div>
-    <CallToAction title="Explore with local context." text="Discover StreetMap alongside Google Maps." />
-  </>;
+  return <section className="page-intro wrap"><Eyebrow>Places</Eyebrow>
+    <h2>Every neighbourhood has its own story.</h2>
+    <p>Explore the places and everyday details that make local knowledge worth sharing.</p>
+  </section>;
 }
 
-const featureStories = [
-  {title:'Smart Location Context', mode:'context', text:'StreetMap is designed to read the current Google Maps page URL to establish the location being explored.'},
-  {title:'Nearby Community Notes', mode:'notes', text:'Discover community information relevant to the area you are viewing.'},
-  {title:'Community Contributions', mode:'contribute', text:'Share a useful local detail so other explorers can learn from it.'},
-  {title:'Search Community Notes', mode:'search', text:'Find relevant community notes through the extension’s note search.'},
-  {title:'Rich Note Exploration', mode:'expand', text:'Open a note to read its full information and understand the local observation.'}
-] as const;
-
 export function FeaturesPage() {
-  return <>
-    <section className="page-intro wrap"><Eyebrow>Features</Eyebrow><h2>Your map, with more local knowledge.</h2>
-      <p>Discover useful community insights and information while exploring places on Google Maps.</p>
-      <p className="preview-disclaimer">Illustrative feature walkthrough · pending extension source verification</p></section>
-    <div className="wrap feature-stories">
-      {featureStories.map((feature,i) => <Reveal key={feature.title}><section className={`feature-story ${i%2 ? 'reverse' : ''}`}>
-        <div className="story-copy"><Eyebrow>Feature · 0{i+1}</Eyebrow><h2>{feature.title}</h2><p>{feature.text}</p></div>
-        <ProductComposition mode={feature.mode} />
-      </section></Reveal>)}
-      <p className="verification-note">Product flows are illustrative pending verification against the extension source. Authentication details will be added after verification.</p>
-    </div>
-    <CallToAction title="Bring StreetMap to your map." text="Explore the extension’s local knowledge experience." />
-  </>;
+  return <section className="page-intro wrap"><Eyebrow>Features</Eyebrow>
+    <h2>Your map, with more local knowledge.</h2>
+    <p>Discover useful community insights and information while exploring places on Google Maps.</p>
+  </section>;
 }
 
 export function AboutPage() {
-  return <>
-    <section className="page-intro wrap"><Eyebrow>About StreetMap</Eyebrow><h2>Built around a simple idea: local knowledge should be easier to find.</h2>
-      <p>An independent project exploring how community knowledge can make maps more useful.</p></section>
-    <div className="wrap"><Photo name="city" alt="A city skyline and its surrounding streets" className="about-photo" /></div>
-    <Reveal><section className="editorial-section wrap"><Eyebrow>The problem</Eyebrow>
-      <div className="split-heading"><h2>Maps give us the coordinates. People add the context.</h2><p>Traditional maps provide a starting point. Small observations from people who know an area can help fill in the picture.</p></div>
-    </section></Reveal>
-    <Reveal><section className="editorial-section wrap"><Eyebrow>Our vision</Eyebrow><h2>Making every unfamiliar place feel a little more familiar.</h2>
-      <div className="steps">{[
-        ['Community-driven knowledge', 'Local perspectives give the map a human layer.'],
-        ['Simplicity over complexity', 'Keep useful information close to the map experience.'],
-        ['Everyday usefulness', 'Focus on details that help people explore with context.']
-      ].map(([title,text],i)=><article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
-    </section></Reveal>
-    <section className="editorial-section wrap highlight-row"><Photo name="street" alt="A street through the city" />
-      <div><Eyebrow>Behind StreetMap</Eyebrow><h2>An independent project.</h2><p>StreetMap is built around community knowledge and everyday exploration.</p><Link className="pill light" to="/project">Project on GitHub ↗</Link></div>
-    </section>
-    <CallToAction title="Explore beyond the map." text="Discover the local knowledge layer for Google Maps." />
-  </>;
+  return <section className="page-intro wrap"><Eyebrow>About StreetMap</Eyebrow>
+    <h2>Built around a simple idea: local knowledge should be easier to find.</h2>
+    <p>An independent project exploring how community knowledge can make maps more useful.</p>
+  </section>;
 }
 
 export function InformationPage() {
