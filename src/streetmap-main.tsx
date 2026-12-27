@@ -1,13 +1,13 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ExplorePage, PlacesPage, FeaturesPage, AboutPage, InformationPage } from './streetmap-pages';
+import { ExplorePage, TryMePage, FeaturesPage, AboutPage, InformationPage } from './streetmap-pages';
 import { Brand, ExtensionLink, Reveal } from './streetmap-ui';
 import './streetmap.css';
 import './streetmap-brand.css';
 
 const navigation = [
-  ['Explore', 'explore'], ['Places', 'places'], ['Features', 'features'], ['About', 'about']
+  ['Explore', 'explore'], ['Try me', 'try-me'], ['Features', 'features'], ['About', 'about']
 ];
 
 function RouteScroll() {
@@ -18,7 +18,7 @@ function RouteScroll() {
       window.scrollTo({ top: 0, behavior: 'instant' });
       return;
     }
-    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    const target = hash ? document.getElementById(hash === '#places' ? 'try-me' : hash.slice(1)) : null;
     if (target) {
       target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     } else {
@@ -84,7 +84,7 @@ function Header() {
 function StreetMapHome() {
   return <>
     <div id="explore"><ExplorePage /></div>
-    <div id="places" className="home-content-section"><PlacesPage /></div>
+    <div id="try-me" className="home-content-section"><TryMePage /></div>
     <div id="features" className="home-content-section"><FeaturesPage /></div>
     <div id="about" className="home-content-section"><AboutPage /></div>
     <section id="get-extension" className="page-intro wrap information-page">
@@ -111,7 +111,7 @@ function App() {
   return <BrowserRouter><RouteScroll /><Header />
     <main><Routes>
       <Route path="/" element={<StreetMapHome />} />
-      <Route path="/places" element={<Navigate to="/#places" replace />} />
+      <Route path="/places" element={<Navigate to="/#try-me" replace />} />
       <Route path="/features" element={<Navigate to="/#features" replace />} />
       <Route path="/about" element={<Navigate to="/#about" replace />} />
       <Route path="/install" element={<Navigate to="/#get-extension" replace />} />

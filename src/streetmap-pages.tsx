@@ -132,6 +132,11 @@ export function ExplorePage() {
       <div className="split-heading"><h2>A map shows you where. Local knowledge tells you more.</h2>
       <p>A pin can tell you where a street begins. The details people share can help you understand what it’s like to explore it.</p></div>
     </section></Reveal>
+  </>;
+}
+
+export function TryMePage() {
+  return <>
     <Reveal><section className="editorial-section showcase-section">
       <div className="wrap"><Eyebrow>Introducing StreetMap</Eyebrow><h2>Local context, right where you explore.</h2>
       <p className="section-lead">StreetMap brings community knowledge alongside the map you already use.</p>
@@ -139,6 +144,15 @@ export function ExplorePage() {
         <StreetMapDemo />
       </React.Suspense></div>
     </section></Reveal>
+  </>;
+}
+
+export function FeaturesPage() {
+  return <>
+    <section className="page-intro wrap"><Eyebrow>Features</Eyebrow>
+      <h2>Your map, with more local knowledge.</h2>
+      <p>Discover useful community insights and information while exploring places on Google Maps.</p>
+    </section>
     <Reveal><section className="editorial-section wrap">
       <Eyebrow>How it works</Eyebrow><h2>From place to perspective.</h2>
       <div className="steps">
@@ -151,24 +165,10 @@ export function ExplorePage() {
     </section></Reveal>
     <Reveal><section className="editorial-section wrap highlight-row">
       <Photo name="street" alt="A city street framed by buildings" />
-      <div><Eyebrow>Discover more</Eyebrow><h2>See the details behind a place.</h2><p>Explore the kinds of local context StreetMap is designed to bring to Google Maps.</p><Link className="pill light" to="/#features">See the features →</Link></div>
+      <div><Eyebrow>Discover more</Eyebrow><h2>See the details behind a place.</h2><p>Explore the kinds of local context StreetMap is designed to bring to Google Maps.</p><Link className="pill light" to="/#try-me">Try the map →</Link></div>
     </section></Reveal>
     <CallToAction title="Every place has more to tell." text="Bring community knowledge into your everyday map experience." />
   </>;
-}
-
-export function PlacesPage() {
-  return <section className="page-intro wrap"><Eyebrow>Places</Eyebrow>
-    <h2>Every neighbourhood has its own story.</h2>
-    <p>Explore the places and everyday details that make local knowledge worth sharing.</p>
-  </section>;
-}
-
-export function FeaturesPage() {
-  return <section className="page-intro wrap"><Eyebrow>Features</Eyebrow>
-    <h2>Your map, with more local knowledge.</h2>
-    <p>Discover useful community insights and information while exploring places on Google Maps.</p>
-  </section>;
 }
 
 export function AboutPage() {
