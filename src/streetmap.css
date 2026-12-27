@@ -200,3 +200,19 @@ figcaption{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-t
  .reveal-ready{opacity:1;transform:none;transition:none}
  .editorial-photo img,.pill,.header-action{transition:none}
 }
+
+/* Home page section navigation */
+#explore, .home-content-section, #get-extension { scroll-margin-top: 76px; }
+#explore { scroll-margin-top: 0; }
+.home-content-section { border-top: 1px solid var(--line); }
+.home-content-section .page-intro { padding-top: clamp(40px, 6vw, 90px); }
+.home-content-section .page-intro h2 {
+  max-width: 1100px;
+  font-size: clamp(42px, 5.7vw, 91px);
+  font-weight: 620;
+  line-height: .98;
+  letter-spacing: -.068em;
+  margin: 0;
+}
+#get-extension { padding-block: clamp(40px, 6vw, 90px); }
+#get-extension .pill { margin-top: 20px; }

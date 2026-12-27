@@ -19,7 +19,7 @@ export function ExtensionLink({className = 'pill dark', label = 'Get the Extensi
   const url = import.meta.env.VITE_STREETMAP_EXTENSION_URL;
   const content = <>{label} <span aria-hidden="true">↗</span></>;
   return url ? <a className={className} href={url}>{content}</a> :
-    <Link className={className} to="/install">{content}</Link>;
+    <Link className={className} to="/#get-extension">{content}</Link>;
 }
 
 export function Reveal({children}: {children: React.ReactNode}) {

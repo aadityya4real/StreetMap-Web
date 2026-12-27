@@ -90,7 +90,7 @@ function CoastalHero() {
       <div className="eyebrow"><i /> Your city, mapped</div>
       <h1>Explore the city,<br />street by street.</h1>
       <p>Discover the local knowledge behind every place.<br className="desktop-break" /> StreetMap brings community insights closer to your everyday map experience.</p>
-      <div className="hero-actions search-bar"><ExtensionLink /><Link className="pill light" to="/features">Explore features <span aria-hidden="true">→</span></Link></div>
+      <div className="hero-actions search-bar"><ExtensionLink /><Link className="pill light" to="/#features">Explore features <span aria-hidden="true">→</span></Link></div>
     </div>
     <div className="map-bottom">
       <div className="map-info"><strong>StreetMap · Coastal landscape</strong><span>Illustrated 3D scene</span></div>
@@ -151,7 +151,7 @@ export function ExplorePage() {
     </section></Reveal>
     <Reveal><section className="editorial-section wrap highlight-row">
       <Photo name="street" alt="A city street framed by buildings" />
-      <div><Eyebrow>Discover more</Eyebrow><h2>See the details behind a place.</h2><p>Explore the kinds of local context StreetMap is designed to bring to Google Maps.</p><Link className="pill light" to="/features">See the features →</Link></div>
+      <div><Eyebrow>Discover more</Eyebrow><h2>See the details behind a place.</h2><p>Explore the kinds of local context StreetMap is designed to bring to Google Maps.</p><Link className="pill light" to="/#features">See the features →</Link></div>
     </section></Reveal>
     <CallToAction title="Every place has more to tell." text="Bring community knowledge into your everyday map experience." />
   </>;
@@ -167,7 +167,7 @@ const placeStories = [
 
 export function PlacesPage() {
   return <>
-    <section className="page-intro wrap"><Eyebrow>Places</Eyebrow><h1>Every neighbourhood has its own story.</h1>
+    <section className="page-intro wrap"><Eyebrow>Places</Eyebrow><h2>Every neighbourhood has its own story.</h2>
       <p>Explore the places and everyday details that make local knowledge worth sharing.</p></section>
     <div className="wrap place-stories">
       {placeStories.map((story, i) => <Reveal key={story.name}><section className={`place-story ${i%2 ? 'reverse' : ''}`}>
@@ -191,7 +191,7 @@ const featureStories = [
 
 export function FeaturesPage() {
   return <>
-    <section className="page-intro wrap"><Eyebrow>Features</Eyebrow><h1>Your map, with more local knowledge.</h1>
+    <section className="page-intro wrap"><Eyebrow>Features</Eyebrow><h2>Your map, with more local knowledge.</h2>
       <p>Discover useful community insights and information while exploring places on Google Maps.</p>
       <p className="preview-disclaimer">Illustrative feature walkthrough · pending extension source verification</p></section>
     <div className="wrap feature-stories">
@@ -207,7 +207,7 @@ export function FeaturesPage() {
 
 export function AboutPage() {
   return <>
-    <section className="page-intro wrap"><Eyebrow>About StreetMap</Eyebrow><h1>Built around a simple idea: local knowledge should be easier to find.</h1>
+    <section className="page-intro wrap"><Eyebrow>About StreetMap</Eyebrow><h2>Built around a simple idea: local knowledge should be easier to find.</h2>
       <p>An independent project exploring how community knowledge can make maps more useful.</p></section>
     <div className="wrap"><Photo name="city" alt="A city skyline and its surrounding streets" className="about-photo" /></div>
     <Reveal><section className="editorial-section wrap"><Eyebrow>The problem</Eyebrow>

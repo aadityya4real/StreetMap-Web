@@ -1,33 +1,79 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ExplorePage, PlacesPage, FeaturesPage, AboutPage, InformationPage } from './streetmap-pages';
 import { Brand, ExtensionLink, Reveal } from './streetmap-ui';
 import './streetmap.css';
 import './streetmap-brand.css';
 
 const navigation = [
-  ['Explore', '/'], ['Places', '/places'], ['Features', '/features'], ['About', '/about']
+  ['Explore', 'explore'], ['Places', 'places'], ['Features', 'features'], ['About', 'about']
 ];
 
 function RouteScroll() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   React.useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    const name = navigation.find(([, path]) => path === pathname)?.[0] || 'StreetMap';
-    document.title = `${name} — StreetMap`;
-  }, [pathname]);
+    document.title = 'StreetMap';
+    if (pathname !== '/') {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    const target = hash ? document.getElementById(hash.slice(1)) : null;
+    if (target) {
+      target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    } else {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [pathname, hash]);
   return null;
 }
 
 function Header() {
   const [open, setOpen] = React.useState(false);
-  const { pathname } = useLocation();
-  React.useEffect(() => setOpen(false), [pathname]);
+  const [active, setActive] = React.useState('explore');
+  const { pathname, hash } = useLocation();
+  React.useEffect(() => {
+    setOpen(false);
+    const target = hash.slice(1);
+    if (pathname === '/' && navigation.some(([, id]) => id === target)) setActive(target);
+  }, [pathname, hash]);
+  React.useEffect(() => {
+    if (pathname !== '/') return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const line = Math.min(window.innerHeight * .35, 200);
+      let current = 'explore';
+      for (const [, id] of navigation) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', schedule, {passive: true});
+    window.addEventListener('scrollend', update);
+    window.addEventListener('resize', schedule);
+    return () => {
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('scrollend', update);
+      window.removeEventListener('resize', schedule);
+      cancelAnimationFrame(frame);
+    };
+  }, [pathname]);
   return <header className="streetmap-header">
     <Brand />
     <nav aria-label="Main navigation" className={open ? 'navigation open' : 'navigation'}>
-      {navigation.map(([label, path]) => <NavLink key={path} to={path} end={path === '/'}>{label}</NavLink>)}
+      {navigation.map(([label, id]) => <Link key={id} to={id === 'explore' ? '/#explore' : '/#' + id}
+        className={pathname === '/' && active === id ? 'active' : undefined}
+        aria-current={pathname === '/' && active === id ? 'location' : undefined}
+        onClick={() => {
+          setOpen(false);
+          if (pathname === '/' && hash === (id === 'explore' ? '#explore' : '#' + id)) {
+            document.getElementById(id)?.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+          }
+        }}>{label}</Link>)}
       <ExtensionLink className="mobile-install" />
     </nav>
     <ExtensionLink className="header-action" />
@@ -35,11 +81,26 @@ function Header() {
   </header>;
 }
 
+function StreetMapHome() {
+  return <>
+    <div id="explore"><ExplorePage /></div>
+    <div id="places" className="home-content-section"><PlacesPage /></div>
+    <div id="features" className="home-content-section"><FeaturesPage /></div>
+    <div id="about" className="home-content-section"><AboutPage /></div>
+    <section id="get-extension" className="page-intro wrap information-page">
+      <h2>Get the Extension</h2>
+      {import.meta.env.VITE_STREETMAP_EXTENSION_URL
+        ? <ExtensionLink label="Install StreetMap for Chrome" />
+        : <p>The Chrome Web Store listing is coming soon. Installation will be available when the official listing is published.</p>}
+    </section>
+  </>;
+}
+
 function Footer() {
   return <footer className="site-footer">
     <div className="footer-top">
       <div><Brand /><p>A community knowledge layer for Google Maps. Discover the local context behind a place.</p></div>
-      <div className="footer-links"><h3>Explore StreetMap</h3>{navigation.map(([label, path]) => <Link key={path} to={path}>{label}</Link>)}</div>
+      <div className="footer-links"><h3>Explore StreetMap</h3>{navigation.map(([label, id]) => <Link key={id} to={'/#' + id}>{label}</Link>)}</div>
       <div className="footer-links"><h3>Project</h3><Link to="/privacy">Privacy Policy</Link><Link to="/contact">Contact</Link><Link to="/project">GitHub</Link><Link to="/install">Install extension</Link></div>
     </div>
     <div className="footer-bottom"><span>© {new Date().getFullYear()} StreetMap</span><span>Built for local knowledge.</span></div>
@@ -49,10 +110,11 @@ function Footer() {
 function App() {
   return <BrowserRouter><RouteScroll /><Header />
     <main><Routes>
-      <Route path="/" element={<ExplorePage />} />
-      <Route path="/places" element={<PlacesPage />} />
-      <Route path="/features" element={<FeaturesPage />} />
-      <Route path="/about" element={<AboutPage />} />
+      <Route path="/" element={<StreetMapHome />} />
+      <Route path="/places" element={<Navigate to="/#places" replace />} />
+      <Route path="/features" element={<Navigate to="/#features" replace />} />
+      <Route path="/about" element={<Navigate to="/#about" replace />} />
+      <Route path="/install" element={<Navigate to="/#get-extension" replace />} />
       <Route path="/:information" element={<InformationPage />} />
       <Route path="*" element={<Reveal><section className="page-intro wrap"><h1>Page not found.</h1><Link to="/" className="pill">Return to Explore ↗</Link></section></Reveal>} />
     </Routes></main>
