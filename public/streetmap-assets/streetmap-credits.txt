@@ -1,0 +1,10 @@
+Editorial photography from Unsplash
+
+street: photo-1449824913935-59a10b8d2000
+neighbourhood: photo-1519501025264-65ba15a82390
+landmark: photo-1502602898657-3e91760cbb34
+destination: photo-1517248135467-4c7edcad34c4
+hidden: photo-1519608487953-e999c86e7455
+city: photo-1477959858617-67f85cf4f1df
+
+Image source format: https://images.unsplash.com/PHOTO_ID

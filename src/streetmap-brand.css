@@ -1,0 +1,22 @@
+/* The extension's charcoal, warm paper and gold location-pin identity. */
+.streetmap-header{background:var(--charcoal);color:#f8f6ed;border:1px solid #353a33}
+.streetmap-header .navigation a{color:#c7c9bb}
+.streetmap-header .navigation a:hover,.streetmap-header .navigation a.active{color:#fff9e9}
+.streetmap-header .navigation a.active:after{background:var(--gold)}
+.streetmap-brand .streetmap-mark{width:21px;height:27px;fill:var(--gold);stroke:none}
+.streetmap-mark .mark-pin{fill:var(--gold);stroke:none}
+.streetmap-mark .mark-hole,.footer-top .streetmap-brand .mark-hole{fill:var(--ink);stroke:none}
+.footer-top .streetmap-brand .streetmap-mark{stroke:none}
+.header-action,.pill.dark{background:var(--gold);color:var(--ink)}
+.pill.dark:hover,.header-action:hover{background:var(--gold-hover);color:var(--ink)}
+.map-fade{background:linear-gradient(to bottom,var(--paper) 0%,rgba(242,240,233,.99) 17%,rgba(242,240,233,.94) 29%,rgba(242,240,233,.79) 40%,rgba(242,240,233,.38) 53%,transparent 67%)}
+.tag-pin{background:var(--gold)}
+.community-tag.is-focused .tag-label{background:var(--charcoal);color:#fff6d8;border-color:var(--gold)}
+.community-tag.is-focused .tag-pin{background:var(--gold);box-shadow:0 0 0 4px #efc65866}
+.concept-panel-head{background:var(--charcoal);color:#f9f5e7;border-color:#3d4137}
+.concept-panel-head .streetmap-mark,.demo-panel-brand .streetmap-mark{width:17px;height:22px;flex:none}
+.concept-panel-head>span:last-child{color:#c5c8b8}
+@media(max-width:700px){
+  .streetmap-header .navigation.open{background:var(--charcoal);border-color:#41463a}
+  .streetmap-header .menu-toggle{background:#34392f;color:#f7f2e2;border-color:#515543}
+}
