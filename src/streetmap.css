@@ -228,3 +228,32 @@ figcaption{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-t
 }
 #get-extension { padding-block: clamp(40px, 6vw, 90px); }
 #get-extension .pill { margin-top: 20px; }
+
+.open-source-content .page-intro p,
+.open-source-block > p,
+.open-source-content .final-cta p { max-width: 780px; }
+.open-source-content .page-intro .pill,
+.open-source-content .final-cta .pill { margin-top: 24px; }
+.open-source-block h3,
+.open-source-content .final-cta h3 {
+  font-size: clamp(36px, 4.8vw, 76px);
+  font-weight: 620;
+  line-height: 1;
+  letter-spacing: -.06em;
+  margin: 0 0 24px;
+}
+.open-source-block h4 { font-size: clamp(22px, 2vw, 32px); letter-spacing: -.04em; margin: 28px 0 10px; }
+.open-source-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 34px; }
+.open-source-grid article { border-top: 1px solid var(--line); }
+.open-source-grid p { margin-top: 8px; }
+.open-source-list { list-style: none; padding: 0; margin: 16px 0 0; max-width: 780px; }
+.open-source-list li { display: grid; grid-template-columns: 160px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+.open-source-list span { color: var(--muted); line-height: 1.5; }
+.open-source-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.open-source-block a:not(.pill) { overflow-wrap: anywhere; text-decoration: underline; }
+@media (max-width: 900px) {
+  .open-source-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .open-source-grid, .open-source-list li { grid-template-columns: 1fr; gap: 8px; }
+}
