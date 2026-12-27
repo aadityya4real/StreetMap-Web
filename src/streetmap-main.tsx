@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
-import { ExplorePage, TryMePage, FeaturesPage, OpenSourcePage, AboutPage, InformationPage } from './streetmap-pages';
+import { ExplorePage, TryMePage, FeaturesPage, OpenSourcePage, AboutPage, PrivacyPolicyPage, InformationPage } from './streetmap-pages';
 import { Brand, ExtensionLink, Reveal } from './streetmap-ui';
 import './streetmap.css';
 import './streetmap-brand.css';
@@ -118,6 +118,7 @@ function App() {
       <Route path="/features" element={<Navigate to="/#features" replace />} />
       <Route path="/open-source" element={<Navigate to="/#open-source" replace />} />
       <Route path="/about" element={<Navigate to="/#about" replace />} />
+      <Route path="/privacy" element={<PrivacyPolicyPage />} />
       <Route path="/install" element={<Navigate to="/#get-extension" replace />} />
       <Route path="/:information" element={<InformationPage />} />
       <Route path="*" element={<Reveal><section className="page-intro wrap"><h1>Page not found.</h1><Link to="/" className="pill">Return to Explore ↗</Link></section></Reveal>} />

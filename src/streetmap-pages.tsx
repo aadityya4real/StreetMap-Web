@@ -245,13 +245,114 @@ export function OpenSourcePage() {
   </section>;
 }
 
+export function PrivacyPolicyPage() {
+  return <article className="privacy-policy wrap">
+    <header className="privacy-policy-header">
+      <Eyebrow>StreetMap</Eyebrow>
+      <h1>Privacy Policy</h1>
+      <p>Last updated: December 28, 2026</p>
+      <p>At StreetMap, we respect your privacy and are committed to handling your information responsibly.</p>
+      <p>This Privacy Policy explains what information may be collected when you use the StreetMap website and Chrome extension, how that information is used, and the choices available to you.</p>
+    </header>
+    <section>
+      <h2>1. Information We Collect</h2>
+      <p>Depending on how you use StreetMap, the following information may be processed:</p>
+      <h3>Account Information</h3>
+      <ul><li>Email address and authentication details when you create an account or sign in.</li><li>Basic account identifiers associated with your account.</li></ul>
+      <h3>Community Contributions</h3>
+      <ul><li>Notes, tips and other information you voluntarily submit.</li><li>Location information associated with your contributions.</li><li>Information related to interactions with community content, where applicable.</li></ul>
+      <h3>Location Context</h3>
+      <ul><li>The extension may read the URL of an active Google Maps tab to identify the location you are viewing.</li><li>This information is used to retrieve relevant community notes.</li><li>StreetMap is not designed to track your continuous location history.</li></ul>
+      <h3>Technical Information</h3>
+      <ul><li>Basic technical information necessary to operate, maintain and troubleshoot the service.</li></ul>
+    </section>
+    <section>
+      <h2>2. How We Use Information</h2>
+      <p>Information processed by StreetMap may be used to:</p>
+      <ul><li>Display relevant community notes and location-based information.</li><li>Enable users to submit and manage contributions.</li><li>Provide account authentication where available.</li><li>Maintain and improve the functionality of StreetMap.</li><li>Identify technical issues and maintain service reliability.</li></ul>
+      <p>StreetMap does not sell personal information.</p>
+    </section>
+    <section>
+      <h2>3. Browser Permissions and Google Maps</h2>
+      <p>The StreetMap Chrome extension works alongside Google Maps to provide location-related community information.</p>
+      <p>The extension may access the active Google Maps page URL for the purpose of identifying the location being viewed.</p>
+      <p>StreetMap is not designed to access unrelated browsing activity, private Google account information or unrelated website content.</p>
+      <p>Extension permissions are used to support the functionality described above.</p>
+    </section>
+    <section>
+      <h2>4. Community Contributions</h2>
+      <p>Information submitted as a community contribution may be visible to other StreetMap users, depending on the feature and its publication settings.</p>
+      <p>Users are encouraged not to include:</p>
+      <ul><li>Personal phone numbers or email addresses.</li><li>Private home addresses or sensitive personal information.</li><li>Confidential information about other individuals.</li><li>Information they do not have permission to publish.</li></ul>
+      <p>Please consider carefully what you share publicly through StreetMap.</p>
+    </section>
+    <section>
+      <h2>5. Demo Mode and Local Storage</h2>
+      <p>StreetMap may offer an interactive demonstration on its website.</p>
+      <p>When using demo mode:</p>
+      <ul><li>Example notes may be displayed to demonstrate the product.</li><li>Notes created during the demo may be stored locally in your browser.</li><li>Demo contributions are not automatically published to the public StreetMap community.</li><li>Locally stored demo information may be removed by clearing the relevant browser site data.</li></ul>
+      <p>Demo content is illustrative and should not be treated as verified community information.</p>
+    </section>
+    <section>
+      <h2>6. Data Retention and Security</h2>
+      <p>Information is retained only for as long as reasonably necessary to operate and maintain StreetMap, fulfil relevant purposes, and meet applicable legal obligations.</p>
+      <p>We take reasonable measures to protect information against unauthorized access, alteration, disclosure or destruction.</p>
+      <p>However, no method of electronic storage or transmission over the internet can guarantee absolute security.</p>
+    </section>
+    <section>
+      <h2>7. Your Privacy Choices</h2>
+      <p>Depending on the functionality available and applicable law, you may:</p>
+      <ul><li>Stop using the StreetMap website or extension at any time.</li><li>Remove locally stored demo information through your browser settings.</li><li>Request access to, correction of or deletion of personal information associated with your account.</li><li>Choose not to submit community contributions.</li></ul>
+    </section>
+    <section>
+      <h2>8. Children's Privacy</h2>
+      <p>StreetMap does not knowingly seek to collect personal information from children in violation of applicable laws.</p>
+      <p>If you believe that a child has provided personal information improperly, appropriate steps may be taken to address the request.</p>
+    </section>
+    <section>
+      <h2>9. Updates to This Policy</h2>
+      <p>This Privacy Policy may be revised as StreetMap evolves or its features and data practices change.</p>
+      <p>Any updated version will be published on this page with a revised update date.</p>
+    </section>
+  </article>;
+}
+
 export function InformationPage() {
   const {information} = useParams();
+  if (information === 'contact') {
+    return <section className="page-intro wrap information-page contact-page">
+      <Eyebrow>StreetMap</Eyebrow>
+      <h1>Contact the developer</h1>
+      <div className="contact-actions">
+        <a className="contact-button contact-mail" href="https://mail.google.com/mail/?view=cm&fs=1&to=aadit.yya4real%40gmail.com" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6l9 7 9-7v13" fill="none" stroke="#4285F4" strokeWidth="3" strokeLinejoin="round"/><path d="M3 7l9 7 9-7" fill="none" stroke="#EA4335" strokeWidth="3" strokeLinejoin="round"/><path d="M3 7v4" stroke="#C5221F" strokeWidth="3"/><path d="M21 7v4" stroke="#FBBC04" strokeWidth="3"/></svg>
+          Mail
+        </a>
+        <a className="contact-button contact-linkedin" href="https://www.linkedin.com/in/aadityya/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 8h3v12H5zM6.5 3.5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6zM11 8h3v1.7c.7-1.2 1.9-2 3.6-2 3 0 4.4 1.9 4.4 5.3v7h-3v-6.5c0-1.8-.5-3-2.2-3s-2.8 1.2-2.8 3V20h-3z"/></svg>
+          Connect
+        </a>
+        <button className="contact-button contact-x" type="button" disabled title="X profile coming soon">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 3h4.6l5.1 7 6-7H22l-7.2 8.6L22 21h-4.6l-5.5-7.5L5.5 21H3l7.7-9.2L4 3zm3.2 1.6 11 14.8h1.6L8.8 4.6H7.2z"/></svg>
+          Message me
+        </button>
+      </div>
+      <Link to="/" className="pill light">Back to Explore →</Link>
+    </section>;
+  }
+  if (information === 'project') {
+    return <section className="page-intro wrap information-page">
+      <Eyebrow>StreetMap</Eyebrow>
+      <h1>StreetMap on GitHub</h1>
+      <div className="project-github-actions">
+        <p style={{margin: 0}}>StreetMap is open source, you can contribute !!!</p>
+        <a className="pill dark" href="https://github.com/aadityya4real/StreetMap">Visit GitHub →</a>
+      </div>
+      <Link to="/" className="pill light">Back to Explore →</Link>
+    </section>;
+  }
   const pages: Record<string, [string,string]> = {
     install: ['Get the Extension', 'The Chrome Web Store listing is coming soon. Installation will be available here when the official listing URL is provided.'],
-    privacy: ['Privacy Policy', 'This marketing website does not provide accounts or collect submissions. The extension’s privacy policy will be linked here when the official policy is available.'],
-    contact: ['Contact', 'The project contact details will be added here when the StreetMap contact channel is available.'],
-    project: ['StreetMap on GitHub', 'The official repository link will be added here when the project URL is available.']
   };
   const page = pages[information || ''];
   return <section className="page-intro wrap information-page"><Eyebrow>StreetMap</Eyebrow>
