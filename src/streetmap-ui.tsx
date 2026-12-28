@@ -108,13 +108,156 @@ export function ScrollParagraph({text,as:Tag='p',className=''}: {text: string; a
   </Tag>;
 }
 
+export function StaggerSteps({children}: {children:React.ReactNode}) {
+  const ref=React.useRef<HTMLDivElement>(null);
+  React.useEffect(()=>{
+    const group=ref.current;
+    if(!group || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let nextStart=0;
+    const observer=new IntersectionObserver(entries=>{
+      entries.sort((a,b)=>a.boundingClientRect.left-b.boundingClientRect.left || a.boundingClientRect.top-b.boundingClientRect.top);
+      entries.forEach(entry=>{
+        const step=entry.target as HTMLElement;
+        if(entry.isIntersecting){
+          const now=performance.now(),start=Math.max(now,nextStart);
+          step.style.setProperty('--step-delay',`${start-now}ms`);
+          step.classList.add('step-playing');nextStart=start+650;
+        }else step.classList.remove('step-playing');
+      });
+    },{threshold:.3,rootMargin:'0px 0px -8% 0px'});
+    group.classList.add('steps-ready');
+    Array.from(group.children).forEach(step=>observer.observe(step));
+    return ()=>{observer.disconnect();group.classList.remove('steps-ready');
+      Array.from(group.children).forEach(step=>{step.classList.remove('step-playing');(step as HTMLElement).style.removeProperty('--step-delay');});};
+  },[]);
+  return <div className="steps" ref={ref}>{children}</div>;
+}
+
+export function TypeParagraph({text}: {text:string}) {
+  const ref=React.useRef<HTMLParagraphElement>(null);
+  React.useEffect(()=>{
+    const node=ref.current;
+    if(!node || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const output=node.querySelector<HTMLElement>('.typing-output');
+    if(!output)return;
+    let frame=0;
+    const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;};
+    const observer=new IntersectionObserver(([entry])=>{
+      stop();
+      if(!entry.isIntersecting){output.textContent='';return;}
+      if(entry.intersectionRatio<.6)return;
+      const start=performance.now()+180;
+      const tick=(time:number)=>{
+        const count=Math.max(0,Math.min(text.length,Math.floor((time-start)/18)));
+        output.textContent=text.slice(0,count);
+        if(count<text.length)frame=requestAnimationFrame(tick);else frame=0;
+      };
+      frame=requestAnimationFrame(tick);
+    },{threshold:[0,.6],rootMargin:'0px 0px -8% 0px'});
+    node.classList.add('typing-ready');observer.observe(node);
+    return ()=>{stop();observer.disconnect();node.classList.remove('typing-ready');output.textContent='';};
+  },[text]);
+  return <p ref={ref} className="typing-paragraph"><span className="sr-only">{text}</span>
+    <span className="typing-reserve" aria-hidden="true">{text}</span>
+    <span className="typing-output" aria-hidden="true" />
+  </p>;
+}
+
+export function ScrollWrappedHeading({text,suffix,as:Tag='h2'}: {text:string;suffix?:React.ReactNode;as?:'h2'|'h3'}) {
+  const ref=React.useRef<HTMLHeadingElement>(null);
+  React.useEffect(()=>{
+    const node=ref.current;
+    if(!node || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const words=Array.from(node.querySelectorAll<HTMLElement>('.wrapped-heading-word'));
+    let rows:HTMLElement[][]=[],frame=0;
+    const update=()=>{
+      frame=0;
+      const top=node.getBoundingClientRect().top,height=window.innerHeight;
+      rows.forEach((row,index)=>{
+        const part=Math.max(0,Math.min(1,((height*.90-top)/height-index*.13)/.17));
+        const value=String(part*part*(3-2*part));
+        row.forEach(word=>word.style.setProperty('--line-progress',value));
+      });
+    };
+    const schedule=()=>{if(!frame)frame=requestAnimationFrame(update);};
+    const measure=()=>{
+      const groups=new Map<number,HTMLElement[]>();
+      words.forEach(word=>{const row=groups.get(word.offsetTop)??[];row.push(word);groups.set(word.offsetTop,row);});
+      rows=Array.from(groups.values());schedule();
+    };
+    node.classList.add('wrapped-ready');measure();
+    const observer=new ResizeObserver(measure);observer.observe(node);
+    window.addEventListener('scroll',schedule,{passive:true});
+    return ()=>{observer.disconnect();window.removeEventListener('scroll',schedule);if(frame)cancelAnimationFrame(frame);
+      node.classList.remove('wrapped-ready');words.forEach(word=>word.style.removeProperty('--line-progress'));};
+  },[text]);
+  return <Tag ref={ref} className="wrapped-heading"><span className="sr-only">{text}</span>
+    <span aria-hidden="true">{text.split(/\s+/).map((word,index)=><React.Fragment key={index}>
+      {index>0?' ':null}<span className="wrapped-heading-word">{word}{index===text.split(/\s+/).length-1?suffix:null}</span>
+    </React.Fragment>)}</span>
+  </Tag>;
+}
+
+export function PanelText({text}: {text:string}) {
+  return <span className="panel-type-text" data-panel-text={text}>
+    <span className="sr-only">{text}</span><span className="panel-type-reserve" aria-hidden="true">{text}</span>
+    <span className="panel-type-output" aria-hidden="true" />
+  </span>;
+}
+
+export function TypingPanel({children}: {children:React.ReactNode}) {
+  const ref=React.useRef<HTMLDivElement>(null);
+  React.useEffect(()=>{
+    const panel=ref.current;
+    if(!panel || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const fields=Array.from(panel.querySelectorAll<HTMLElement>('[data-panel-text]'));
+    const outputs=fields.map(field=>field.querySelector<HTMLElement>('.panel-type-output')!);
+    const texts=fields.map(field=>field.dataset.panelText??'');
+    let frame=0,scrollFrame=0,playing=false,start=0;
+    const stop=()=>{if(frame)cancelAnimationFrame(frame);frame=0;playing=false;};
+    const tick=(time:number)=>{
+      let remaining=Math.max(0,Math.floor((time-start)/10));
+      let complete=true;
+      texts.forEach((text,index)=>{
+        const count=Math.min(text.length,remaining);
+        const next=text.slice(0,count);
+        if(outputs[index].textContent!==next)outputs[index].textContent=next;
+        remaining=Math.max(0,remaining-text.length-12);
+        if(count<text.length)complete=false;
+      });
+      if(!complete)frame=requestAnimationFrame(tick);
+      else {frame=0;panel.classList.add('panel-typing-done');}
+    };
+    const update=()=>{
+      scrollFrame=0;
+      const top=panel.getBoundingClientRect().top;
+      const progress=Math.max(0,Math.min(1,(window.innerHeight*.95-top)/(window.innerHeight*.45)));
+      panel.style.setProperty('--panel-progress',String(progress));
+      if(progress>=1 && !playing){
+        playing=true;panel.classList.add('panel-visible');start=performance.now()+250;
+        frame=requestAnimationFrame(tick);
+      }else if(progress<1 && playing){
+        stop();panel.classList.remove('panel-visible','panel-typing-done');outputs.forEach(output=>output.textContent='');
+      }
+    };
+    const schedule=()=>{if(!scrollFrame)scrollFrame=requestAnimationFrame(update);};
+    panel.classList.add('panel-typing-ready');update();
+    window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);
+    return ()=>{stop();if(scrollFrame)cancelAnimationFrame(scrollFrame);
+      window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);
+      panel.style.removeProperty('--panel-progress');panel.classList.remove('panel-typing-ready','panel-visible','panel-typing-done');
+      outputs.forEach(output=>output.textContent='');};
+  },[]);
+  return <div ref={ref} className="about-panel">{children}</div>;
+}
+
 export function Eyebrow({children}: {children: React.ReactNode}) {
   return <div className="editorial-kicker"><i aria-hidden="true"/>{children}</div>;
 }
 
 export function CallToAction({title, text}: {title: string; text: string}) {
   return <section className="final-cta"><div className="wrap">
-    <Eyebrow>StreetMap for Chrome</Eyebrow><h2>{title}</h2><p>{text}</p>
+    <Eyebrow>StreetMap for Chrome</Eyebrow><ScrollWrappedHeading text={title} /><ScrollParagraph text={text} />
     <ExtensionLink label="Get StreetMap" />
   </div></section>;
 }

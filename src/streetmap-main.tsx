@@ -2,7 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ExplorePage, TryMePage, FeaturesPage, OpenSourcePage, AboutPage, PrivacyPolicyPage, InformationPage } from './streetmap-pages';
-import { Brand, ExtensionLink, Reveal } from './streetmap-ui';
+import { Brand, ExtensionLink, Reveal, ScrollWrappedHeading, ScrollParagraph } from './streetmap-ui';
 import './streetmap.css';
 import './streetmap-brand.css';
 
@@ -97,10 +97,10 @@ function StreetMapHome() {
     <div id="open-source" className="home-content-section"><OpenSourcePage /></div>
     <div id="about" className="home-content-section"><AboutPage /></div>
     <section id="get-extension" className="page-intro wrap information-page">
-      <h2>Get the Extension</h2>
+      <ScrollWrappedHeading text="Get the Extension" />
       {import.meta.env.VITE_STREETMAP_EXTENSION_URL
         ? <ExtensionLink label="Install StreetMap for Chrome" />
-        : <p>The Chrome Web Store listing is coming soon. Installation will be available when the official listing is published.</p>}
+        : <ScrollParagraph text="The Chrome Web Store listing is coming soon. Installation will be available when the official listing is published." />}
     </section>
   </>;
 }

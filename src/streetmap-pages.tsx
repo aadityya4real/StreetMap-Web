@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CallToAction, ExtensionLink, Eyebrow, Photo, Reveal, ScrollLines, ScrollParagraph } from './streetmap-ui';
+import { CallToAction, ExtensionLink, Eyebrow, Photo, Reveal, ScrollLines, ScrollParagraph, StaggerSteps, TypeParagraph, ScrollWrappedHeading, TypingPanel, PanelText } from './streetmap-ui';
 
 const StreetMapDemo=React.lazy(()=>import('./streetmap-demo').then(module=>({default:module.StreetMapDemo})));
 const communityExamples = [
@@ -138,8 +138,10 @@ export function ExplorePage() {
 export function TryMePage() {
   return <>
     <section className="editorial-section showcase-section">
-      <div className="wrap"><Eyebrow>Introducing StreetMap</Eyebrow><ScrollParagraph as="h2" text="Local context, right where you explore." />
+      <div className="wrap"><div className="showcase-intro"><Eyebrow>Introducing StreetMap</Eyebrow><ScrollParagraph as="h2" text="Local context, right where you explore." />
       <ScrollParagraph className="section-lead" text="StreetMap brings community knowledge alongside the map you already use." />
+      <div className="showcase-arrow"><img src="/streetmap-assets/try-streetmap-arrow.webp" alt="" /><span>Try StreetMap</span></div>
+      </div>
       <React.Suspense fallback={<div className="demo-loading" role="status">Loading the StreetMap preview…</div>}>
         <StreetMapDemo />
       </React.Suspense></div>
@@ -153,24 +155,24 @@ export function FeaturesPage() {
       <ScrollLines initialReveal lines={['Your map, with more local','knowledge.']} />
       <ScrollParagraph text="Discover useful community insights and information while exploring places on Google Maps." />
     </section>
-    <Reveal><section className="editorial-section wrap">
-      <Eyebrow>How it works</Eyebrow><h2>From place to perspective.</h2>
-      <div className="steps">
+    <section className="editorial-section wrap">
+      <Eyebrow>How it works</Eyebrow><ScrollLines lines={['From place to perspective.']} />
+      <StaggerSteps>
         {[
           ['Explore a location', 'Open a place or street in Google Maps.'],
           ['Open StreetMap', 'Bring the extension into your map browsing experience.'],
           ['Read local knowledge', 'Discover information shared by the community.']
         ].map(([title, text], i) => <article key={title}><span>0{i+1}</span><h3>{title}</h3><p>{text}</p></article>)}
-      </div>
-    </section></Reveal>
-    <Reveal><section className="editorial-section wrap highlight-row">
+      </StaggerSteps>
+    </section>
+    <div className="feature-discover-band"><section className="editorial-section wrap highlight-row">
       <div className="editorial-photo extension-screenshot">
         <a href="/streetmap-assets/streetmap-extension-delhi.png" target="_blank" rel="noreferrer" aria-label="View the StreetMap screenshot at full size (opens in a new tab)">
           <img src="/streetmap-assets/streetmap-extension-delhi.png" alt="StreetMap Community Notes open alongside Google Maps showing Delhi" loading="lazy" />
         </a>
       </div>
-      <div><Eyebrow>Discover more</Eyebrow><h2>See what the map doesn't tell you.</h2><p>Google Maps helps you find your destination. StreetMap adds the local knowledge that makes getting there better. Discover community-shared shortcuts, hidden places, road tips and useful insights right alongside your map.</p><Link className="pill light" to="/#try-me">See how it works →</Link></div>
-    </section></Reveal>
+      <div><Eyebrow>Discover more</Eyebrow><ScrollWrappedHeading text="See what the map doesn't tell you." /><TypeParagraph text="Google Maps helps you find your destination. StreetMap adds the local knowledge that makes getting there better. Discover community-shared shortcuts, hidden places, road tips and useful insights right alongside your map." /><Link className="pill light" to="/#try-me">See how it works →</Link></div>
+    </section></div>
     <CallToAction title="Every place has more to tell." text="Bring community knowledge into your everyday map experience." />
   </>;
 }
@@ -179,25 +181,27 @@ export function AboutPage() {
   return <section className="about-composition wrap">
     <div className="about-introduction">
       <Eyebrow>About StreetMap</Eyebrow>
-      <h2>Maps show you the way. People help you understand the place.</h2>
-      <p>StreetMap is an open-source project bringing community knowledge alongside the maps people already use.</p>
-      <img src="/streetmap-assets/streetmap-street.jpg" alt="People and traffic along a city street" />
+      <ScrollWrappedHeading text="Maps show you the way. People help you understand the place." />
+      <ScrollParagraph text="StreetMap is an open-source project bringing community knowledge alongside the maps people already use." />
+      <video className="about-video" autoPlay muted loop playsInline aria-label="StreetMap promotional video">
+        <source src="/streetmap-assets/streetmap-promo.mp4" type="video/mp4" />
+      </video>
     </div>
-    <div className="about-panel">
+    <TypingPanel>
       <div>
-        <h3>Why StreetMap?</h3>
-        <p>A map can show you a road, but it might not tell you that there's a useful shortcut nearby, a hidden local spot, or something worth knowing before you arrive.</p>
-        <p>We started StreetMap with a simple thought: the people who know a place best should be able to share what they know with everyone else.</p>
+        <h3><PanelText text="Why StreetMap?" /></h3>
+        <p><PanelText text="A map can show you a road, but it might not tell you that there's a useful shortcut nearby, a hidden local spot, or something worth knowing before you arrive." /></p>
+        <p><PanelText text="We started StreetMap with a simple thought: the people who know a place best should be able to share what they know with everyone else." /></p>
       </div>
       <div>
-        <h3>Our vision</h3>
-        <p>Make local knowledge easier to discover, easier to share, and more useful for everyone.</p>
+        <h3><PanelText text="Our vision" /></h3>
+        <p><PanelText text="Make local knowledge easier to discover, easier to share, and more useful for everyone." /></p>
       </div>
       <div className="about-signoff">
-        <strong>Built in the open. Better together.</strong>
+        <strong><PanelText text="Built in the open. Better together." /></strong>
         <span className="about-source-indicator"><i aria-hidden="true" />Open Source</span>
       </div>
-    </div>
+    </TypingPanel>
   </section>;
 }
 
@@ -205,16 +209,16 @@ export function OpenSourcePage() {
   const repository = 'https://github.com/aadityya4real/StreetMap';
   return <section className="open-source-content">
     <div className="page-intro wrap">
-      <Eyebrow>Open source</Eyebrow><h2>Built in the open. Better <span style={{whiteSpace: 'nowrap'}}>together.<img src="/streetmap-assets/github-open-source.png" alt="GitHub" style={{display: 'inline-block', width: '0.85em', height: '0.85em', verticalAlign: 'middle', marginLeft: '0.18em'}} /></span></h2>
-      <p>StreetMap is an open-source project built around a simple idea: local knowledge should be shared, accessible, and useful to everyone.</p>
-      <p>We're building a community-powered layer of information that brings useful local insights alongside the maps people already use. And we believe the best way to build something for the community is to build it with the community.</p>
+      <Eyebrow>Open source</Eyebrow><ScrollWrappedHeading text="Built in the open. Better together." suffix={<img src="/streetmap-assets/github-open-source.gif" alt="" style={{display: 'inline-block', width: '0.85em', height: '0.85em', verticalAlign: 'middle', marginLeft: '0.18em', objectFit: 'cover', borderRadius: '50%'}} />} />
+      <ScrollParagraph text="StreetMap is an open-source project built around a simple idea: local knowledge should be shared, accessible, and useful to everyone." />
+      <ScrollParagraph text="We're building a community-powered layer of information that brings useful local insights alongside the maps people already use. And we believe the best way to build something for the community is to build it with the community." />
     </div>
     <section className="editorial-section wrap open-source-block">
-      <h3>Start exploring the code</h3>
-      <p>Curious about how StreetMap works? Explore the source code, understand the project, and see what we're building.</p>
+      <ScrollWrappedHeading as="h3" text="Start exploring the code" />
+      <ScrollParagraph text="Curious about how StreetMap works? Explore the source code, understand the project, and see what we're building." />
       <p><strong>GitHub Repository</strong><br/><a href={repository}>{repository}</a></p>
-      <p>Found something that could be better? Have an idea worth exploring?</p>
-      <div className="open-source-actions"><a className="pill light" href={`${repository}/issues`}>View Issues on GitHub →</a><a className="pill light" href={repository}>Explore the Source Code →</a></div>
+      <ScrollParagraph text="Found something that could be better? Have an idea worth exploring?" />
+      <div className="open-source-actions"><a className="pill source-issues" href={`${repository}/issues`}>View Issues on GitHub →</a><a className="pill source-code" href={repository}>Explore the Source Code →</a></div>
     </section>
   </section>;
 }
