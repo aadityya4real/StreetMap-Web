@@ -324,7 +324,7 @@ export function InformationPage() {
       <h1>StreetMap on GitHub</h1>
       <div className="project-github-actions">
         <p style={{margin: 0}}>StreetMap is open source, you can contribute !!!</p>
-        <a className="pill dark" href="https://github.com/aadityya4real/StreetMap">Visit GitHub →</a>
+        <a className="pill dark" href="https://github.com/aadityya4real">Visit GitHub →</a>
       </div>
       <Link to="/" className="pill light">Back to Explore →</Link>
     </section>;
