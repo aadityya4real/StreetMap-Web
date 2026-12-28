@@ -36,13 +36,13 @@ export function Reveal({children}: {children: React.ReactNode}) {
   return <div ref={ref} className="reveal">{children}</div>;
 }
 
-export function ScrollLines({lines}: {lines: string[]}) {
+export function ScrollLines({lines,initialReveal=false}: {lines: string[]; initialReveal?:boolean}) {
   const ref=React.useRef<HTMLHeadingElement>(null);
   React.useEffect(() => {
     const node=ref.current;
     if(!node || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const rows=Array.from(node.querySelectorAll<HTMLElement>('.scroll-line'));
-    let frame=0;
+    let frame=0,introTimer=0;
     const update=() => {
       frame=0;
       const height=window.innerHeight;
@@ -57,15 +57,20 @@ export function ScrollLines({lines}: {lines: string[]}) {
     const schedule=() => {if(!frame) frame=requestAnimationFrame(update);};
     node.classList.add('lines-ready');
     update();
+    if(initialReveal && node.getBoundingClientRect().top<window.innerHeight*.5 && window.scrollY<10){
+      node.classList.add('lines-intro');
+      introTimer=window.setTimeout(()=>node.classList.remove('lines-intro'),1200);
+    }
     window.addEventListener('scroll',schedule,{passive:true});
     window.addEventListener('resize',schedule);
     return () => {
       window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);
       if(frame)cancelAnimationFrame(frame);
-      node.classList.remove('lines-ready');
+      if(introTimer)window.clearTimeout(introTimer);
+      node.classList.remove('lines-ready','lines-intro');
       rows.forEach(row=>row.style.removeProperty('--line-progress'));
     };
-  }, []);
+  }, [initialReveal]);
   return <h2 ref={ref} className="scroll-lines" aria-label={lines.join(' ')}>
     {lines.map((line,index) => <span className="scroll-line" aria-hidden="true" key={index}>{line}</span>)}
   </h2>;

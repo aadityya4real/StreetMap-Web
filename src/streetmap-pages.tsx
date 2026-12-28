@@ -150,8 +150,8 @@ export function TryMePage() {
 export function FeaturesPage() {
   return <>
     <section className="page-intro wrap"><Eyebrow>Features</Eyebrow>
-      <h2>Your map, with more local knowledge.</h2>
-      <p>Discover useful community insights and information while exploring places on Google Maps.</p>
+      <ScrollLines initialReveal lines={['Your map, with more local','knowledge.']} />
+      <ScrollParagraph text="Discover useful community insights and information while exploring places on Google Maps." />
     </section>
     <Reveal><section className="editorial-section wrap">
       <Eyebrow>How it works</Eyebrow><h2>From place to perspective.</h2>
@@ -203,38 +203,12 @@ export function AboutPage() {
 
 export function OpenSourcePage() {
   const repository = 'https://github.com/aadityya4real/StreetMap';
-  const values = [
-    ['Build transparently', 'Make our development process and decisions visible.'],
-    ['Learn together', 'Give developers an opportunity to explore, experiment and improve the project.'],
-    ['Welcome different perspectives', 'Encourage ideas from people who understand their local communities.'],
-    ['Create something useful', 'Make local knowledge more accessible, one contribution at a time.'],
-  ];
-  const contributions = [
-    ['Code', 'Help improve the extension, website, or backend.'],
-    ['Design', 'Suggest improvements to the user experience and interface.'],
-    ['Ideas', 'Share features, suggestions, and improvements.'],
-    ['Feedback', 'Report bugs and tell us what could work better.'],
-    ['Documentation', 'Help make StreetMap easier to understand and use.'],
-  ];
   return <section className="open-source-content">
     <div className="page-intro wrap">
       <Eyebrow>Open source</Eyebrow><h2>Built in the open. Better <span style={{whiteSpace: 'nowrap'}}>together.<img src="/streetmap-assets/github-open-source.png" alt="GitHub" style={{display: 'inline-block', width: '0.85em', height: '0.85em', verticalAlign: 'middle', marginLeft: '0.18em'}} /></span></h2>
       <p>StreetMap is an open-source project built around a simple idea: local knowledge should be shared, accessible, and useful to everyone.</p>
       <p>We're building a community-powered layer of information that brings useful local insights alongside the maps people already use. And we believe the best way to build something for the community is to build it with the community.</p>
-      <a className="pill light" href={repository}>Explore the GitHub Repository →</a>
     </div>
-    <section className="editorial-section wrap open-source-block">
-      <h3>Why open source?</h3>
-      <p>The places we explore belong to everyone. The knowledge people share about those places should be easier for everyone to access, too.</p>
-      <p>By building StreetMap in the open, we want to:</p>
-      <div className="open-source-grid">{values.map(([title, description]) => <article key={title}><h4>{title}</h4><p>{description}</p></article>)}</div>
-    </section>
-    <section className="editorial-section wrap open-source-block">
-      <h3>Have an idea? Make it happen.</h3>
-      <p>You don't need to be an expert to contribute. Whether you're a developer, designer, student, or someone with a useful idea, there's room to get involved.</p>
-      <h4>Ways to contribute</h4>
-      <ul className="open-source-list">{contributions.map(([title, description]) => <li key={title}><strong>{title}</strong><span>{description}</span></li>)}</ul>
-    </section>
     <section className="editorial-section wrap open-source-block">
       <h3>Start exploring the code</h3>
       <p>Curious about how StreetMap works? Explore the source code, understand the project, and see what we're building.</p>

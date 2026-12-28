@@ -175,6 +175,8 @@ figcaption{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-t
 .reveal-ready.revealed,.reveal-ready:focus-within{opacity:1;transform:none}
 .scroll-line{display:block}
 .lines-ready .scroll-line{opacity:var(--line-progress,0);transform:translateY(calc((1 - var(--line-progress,0)) * .65em))}
+.lines-intro .scroll-line{animation:paragraph-rise .8s cubic-bezier(.22,1,.36,1) both}
+.lines-intro .scroll-line:nth-child(2){animation-delay:180ms}
 .scroll-paragraph{position:relative}
 .scroll-paragraph-word{display:inline-block}
 .scroll-paragraph.lines-ready .scroll-paragraph-word{opacity:0;transform:translateY(.65em)}
@@ -218,6 +220,7 @@ figcaption{font:11px ui-monospace,Consolas,monospace;color:var(--muted);margin-t
 @media(prefers-reduced-motion:reduce){
  .reveal-ready{opacity:1;transform:none;transition:none}
  .lines-ready .scroll-line{opacity:1;transform:none}
+ .lines-intro .scroll-line{animation:none}
  .scroll-paragraph.lines-ready .scroll-paragraph-word{opacity:1;transform:none;animation:none}
  .editorial-photo img,.pill,.header-action{transition:none}
 }
