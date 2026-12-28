@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { createStreetMapFlock } from './streetmap-birds.js';
 
 // StreetMap's coastal diorama. Coordinates u and v run east and inland
 // across the scene, independently of the camera's world-space orientation.
@@ -172,6 +173,9 @@ function createStreetmapScene() {
     const low=2.3+noise(u/90,v/90)*3+noise(u/28,v/28)*1.2;
     return smooth(0,30,shore)*(low+rugged);
   }
+  const soaringBirds=createStreetMapFlock(world,elevation);
+  scene.add(soaringBirds.group);
+  let birdTime=0, birdsEnabled=!motionPreference.matches;
   function instances(geometry,entries,cast=true){
     if(!entries.length)return;
     const mesh=new THREE.InstancedMesh(geometry,new THREE.MeshLambertMaterial(),entries.length);
@@ -398,6 +402,7 @@ function createStreetmapScene() {
       renderer.setSize(width,height,false);
       renderedWidth=width;renderedHeight=height;
     }
+    soaringBirds.update(birdTime);
     renderer.render(scene,camera);
     // Project the actual terrain points into the same camera view as the model.
     const hero=document.querySelector('.streetmap-hero');
@@ -454,11 +459,12 @@ function createStreetmapScene() {
     const elapsed=Math.min((time-lastTick)/1000,2);lastTick=time;
     if(!document.hidden&&inView){
       if(rotating)yaw+=elapsed*(Math.PI*2/90);
+      if(birdsEnabled)birdTime+=elapsed;
       const ease=1-Math.exp(-elapsed*5);
       cursorYaw+=(targetYaw-cursorYaw)*ease;
       cursorPitch+=(targetPitch-cursorPitch)*ease;
       const settling=Math.abs(targetYaw-cursorYaw)>.001||Math.abs(targetPitch-cursorPitch)>.1;
-      if((rotating||settling)&&time-lastFrame>=42){render();lastFrame=time;}
+      if((rotating||birdsEnabled||settling)&&time-lastFrame>=42){render();lastFrame=time;}
     }
     if(!disposed)frameId=requestAnimationFrame(animate);
   }
@@ -503,6 +509,7 @@ function createStreetmapScene() {
   toggle.onclick=()=>{rotating=!rotating;updateToggle();};
   const onMotionChange=e=>{
     rotating=!e.matches;
+    birdsEnabled=!e.matches;
     if(e.matches){targetYaw=targetPitch=cursorYaw=cursorPitch=0;render();}
     updateToggle();
   };

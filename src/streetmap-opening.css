@@ -1,0 +1,5 @@
+/* The heading remains the real, responsive homepage heading throughout. */
+.streetmap-opening-content { position: relative !important; z-index: 12 !important; }
+.streetmap-opening-backdrop { position: absolute; inset: 0; z-index: 10; background: var(--paper); pointer-events: none; }
+.streetmap-opening-header { pointer-events: none !important; }
+

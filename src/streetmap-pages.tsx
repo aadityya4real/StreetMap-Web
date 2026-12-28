@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useStreetMapOpening } from './streetmap-opening';
 import { CallToAction, ExtensionLink, Eyebrow, Photo, Reveal, ScrollLines, ScrollParagraph, StaggerSteps, TypeParagraph, ScrollWrappedHeading, TypingPanel, PanelText } from './streetmap-ui';
 
 const StreetMapDemo=React.lazy(()=>import('./streetmap-demo').then(module=>({default:module.StreetMapDemo})));
@@ -22,6 +23,7 @@ function CoastalHero() {
   const mapButtonRef=React.useRef<HTMLButtonElement>(null);
   const closeMapRef=React.useRef<HTMLButtonElement>(null);
   const heroRef=React.useRef<HTMLElement>(null);
+  useStreetMapOpening(heroRef);
   const sceneRef = React.useRef<{setView: (zoom: number, x: number, y: number) => void; focusAnchor: (key: string | null) => void; dispose: () => void} | null>(null);
   const zoomRef = React.useRef(1);
   React.useEffect(() => {
